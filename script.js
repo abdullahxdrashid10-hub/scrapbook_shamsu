@@ -836,6 +836,8 @@
     introScene.hidden = false;
     introScene.classList.remove("is-leaving");
     envelopeBtn.classList.remove("is-open");
+    const burst = document.getElementById("bouquet-burst");
+    if (burst) burst.innerHTML = "";
     introOpened = false;
 
     window.scrollTo({ top: 0, behavior: "auto" });
