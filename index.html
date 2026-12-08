@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Aaila 🤍</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%8D%3C/text%3E%3C/svg%3E"
+  />
+  <meta property="og:title" content="For Aaila 🤍" />
+  <meta property="og:description" content="Made with love by Shammas" />
+  <meta property="og:image" content="assets/preview.jpg" />
+
+  <!-- Google Fonts: Homemade Apple (titles), Caveat (handwriting), Playfair Display (italic accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Homemade+Apple&family=Playfair+Display:ital,wght@0,400;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SCENE 1: INTRO ENVELOPE -->
+  <main id="intro-scene" class="scene scene--intro" aria-label="Birthday card introduction">
+    <div class="intro-stage">
+      <!-- Cute simple inline SVG decorations beside the envelope -->
+      <div class="intro-deco intro-deco--camera sticker-float" aria-hidden="true">
+        <svg viewBox="0 0 96 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="80" height="48" rx="10" fill="#fbf7f0" stroke="#4a433d" stroke-width="2.5"/>
+          <path d="M28 20L35 10H61L68 20" fill="#e8dfd3" stroke="#4a433d" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="48" cy="44" r="15" fill="#d9e4ec" stroke="#4a433d" stroke-width="2.5"/>
+          <circle cx="48" cy="44" r="8" fill="#7c96ab" stroke="#4a433d" stroke-width="2"/>
+          <circle cx="51" cy="41" r="2.5" fill="#ffffff"/>
+          <rect x="69" y="27" width="10" height="6" rx="2" fill="#e98aa6"/>
+          <rect x="16" y="14" width="10" height="6" rx="2" fill="#4a433d"/>
+        </svg>
+      </div>
+
+      <div class="intro-deco intro-deco--bouquet sticker-float sticker-float--delayed" aria-hidden="true">
+        <svg viewBox="0 0 88 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Wrapping cone -->
+          <path d="M22 44L44 88L66 44Z" fill="#f3e7d5" stroke="#4a433d" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Stems / leaves -->
+          <path d="M26 44C20 34 22 26 30 24" stroke="#7d9d7f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M62 44C68 34 66 26 58 24" stroke="#7d9d7f" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="26" cy="36" rx="7" ry="4" transform="rotate(-30 26 36)" fill="#9cb99e" stroke="#4a433d" stroke-width="1.8"/>
+          <ellipse cx="62" cy="36" rx="7" ry="4" transform="rotate(30 62 36)" fill="#9cb99e" stroke="#4a433d" stroke-width="1.8"/>
+          <!-- Flowers -->
+          <circle cx="33" cy="30" r="10" fill="#f3a6bc" stroke="#4a433d" stroke-width="2"/>
+          <circle cx="33" cy="30" r="3.5" fill="#f8df8c"/>
+          <circle cx="55" cy="31" r="10" fill="#f8d2dc" stroke="#4a433d" stroke-width="2"/>
+          <circle cx="55" cy="31" r="3.5" fill="#f8df8c"/>
+          <circle cx="44" cy="20" r="11" fill="#e98aa6" stroke="#4a433d" stroke-width="2"/>
+          <circle cx="44" cy="20" r="4" fill="#f8df8c"/>
+          <!-- Tiny ribbon -->
+          <path d="M36 58C40 54 48 54 52 58" stroke="#e98aa6" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="intro-deco intro-deco--star-left sticker-float" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 3L19.4 11.4L28.5 12.2L21.5 18.1L23.7 27L16 22.2L8.3 27L10.5 18.1L3.5 12.2L12.6 11.4L16 3Z" fill="#f7df8f" stroke="#4a433d" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="intro-deco intro-deco--star-right sticker-float sticker-float--delayed" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 2L17 10L25 11L19 16.5L20.8 24.5L14 20.2L7.2 24.5L9 16.5L3 11L11 10L14 2Z" fill="#f3a6bc" stroke="#4a433d" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Interactive Envelope -->
+      <button
+        id="envelope-btn"
+        class="envelope"
+        type="button"
+        aria-label=""
+      >
+        <span class="envelope__back"></span>
+
+        <!-- Card peeking out of the envelope -->
+        <span class="envelope__card">
+          <span class="envelope__card-inner">
+            <span id="intro-card-title" class="envelope__card-title"></span>
+            <span id="intro-card-subtitle" class="envelope__card-subtitle"></span>
+          </span>
+        </span>
+
+        <!-- Front pocket of the envelope -->
+        <span class="envelope__pocket"></span>
+
+        <!-- Top flap that rotates open on tap -->
+        <span class="envelope__flap"></span>
+
+        <!-- Small wax/bow seal on flap -->
+        <span class="envelope__seal" aria-hidden="true">
+          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 14C13 6 4 6 4 14C4 22 13 22 18 14Z" fill="#e98aa6" stroke="#4a433d" stroke-width="1.8"/>
+            <path d="M18 14C23 6 32 6 32 14C32 22 23 22 18 14Z" fill="#e98aa6" stroke="#4a433d" stroke-width="1.8"/>
+            <circle cx="18" cy="14" r="3.5" fill="#f5b8ca" stroke="#4a433d" stroke-width="1.8"/>
+          </svg>
+        </span>
+      </button>
+
+      <p id="intro-prompt" class="intro-prompt"></p>
+    </div>
+  </main>
+
+  <!-- Stage 2+: Book, Scroll, Film Strip, Finale -->
+  <div id="scrapbook-experience" class="scrapbook-experience" hidden>
+    <!-- SCENE 2: RING-BINDER BOOK -->
+    <section id="book-scene" class="scene scene--book" aria-label="Scrapbook ring-binder">
+      <div class="binder-wrap">
+        <div id="binder" class="binder" role="region" aria-roledescription="book">
+          <!-- Metal rings (rendered dynamically for mobile left-edge / desktop center-spine) -->
+          <div id="binder-rings" class="binder__rings" aria-hidden="true"></div>
+
+          <!-- Left page (desktop spread only) -->
+          <div id="book-page-left" class="binder__page binder__page--left"></div>
+
+          <!-- Right / single page -->
+          <div id="book-page-right" class="binder__page binder__page--right"></div>
+
+          <!-- 3D Flipping leaf overlay -->
+          <div id="book-flip-leaf" class="binder__flip-leaf" aria-hidden="true">
+            <div class="binder__flip-face binder__flip-face--front"></div>
+            <div class="binder__flip-face binder__flip-face--back"></div>
+          </div>
+
+          <!-- Tap zones for left / right edges -->
+          <button
+            id="book-prev-zone"
+            class="binder__tap-zone binder__tap-zone--prev"
+            type="button"
+            aria-label="Previous page"
+          >
+            <span class="binder__arrow" aria-hidden="true">&#8249;</span>
+          </button>
+          <button
+            id="book-next-zone"
+            class="binder__tap-zone binder__tap-zone--next"
+            type="button"
+            aria-label="Next page"
+          >
+            <span class="binder__arrow" aria-hidden="true">&#8250;</span>
+          </button>
+        </div>
+
+        <div class="binder-footer">
+          <span id="book-page-indicator" class="binder-indicator"></span>
+          <span id="book-continue-hint" class="binder-hint" hidden></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: VERTICAL SCRAPBOOK SCROLL -->
+    <section id="scroll-scene" class="scene scene--scroll" aria-label="Scrapbook memories">
+      <h2 id="scroll-heading" class="section-heading"></h2>
+      <div id="scroll-list" class="scroll-list"></div>
+    </section>
+
+    <!-- SCENE 4: FILM STRIP -->
+    <section id="filmstrip-scene" class="scene scene--filmstrip" aria-label="Film strip">
+      <h2 id="filmstrip-heading" class="section-heading"></h2>
+      <div class="filmstrip-wrap">
+        <!-- Bow sticker on the corner -->
+        <div class="filmstrip__bow sticker-float" aria-hidden="true">
+          <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 22C22 8 6 9 6 21C6 33 22 33 32 22Z" fill="#f3a6bc" stroke="#4a433d" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M32 22C42 8 58 9 58 21C58 33 42 33 32 22Z" fill="#f3a6bc" stroke="#4a433d" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M29 25L20 42L27 39L31 27" fill="#e98aa6" stroke="#4a433d" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M35 25L44 42L37 39L33 27" fill="#e98aa6" stroke="#4a433d" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="32" cy="22" r="5" fill="#f8d2dc" stroke="#4a433d" stroke-width="2.2"/>
+          </svg>
+        </div>
+
+        <div class="filmstrip" role="region" aria-label="Draggable photo film strip">
+          <div class="filmstrip__sprockets" aria-hidden="true"></div>
+          <div id="filmstrip-track" class="filmstrip__track"></div>
+          <div class="filmstrip__sprockets" aria-hidden="true"></div>
+        </div>
+        <p id="filmstrip-caption" class="filmstrip-caption"></p>
+      </div>
+    </section>
+
+    <!-- SCENE 4.5: OPEN WHEN... -->
+    <section id="open-when-scene" class="scene scene--open-when" aria-label="Open when notes">
+      <h2 id="open-when-heading" class="section-heading"></h2>
+      <div id="open-when-grid" class="open-when-grid"></div>
+    </section>
+
+    <!-- SCENE 5: FINALE LETTER -->
+    <section id="finale-scene" class="scene scene--finale" aria-label="Final birthday letter">
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+      <article id="finale-paper" class="lined-paper">
+        <p id="finale-letter" class="lined-paper__text" aria-live="polite"></p>
+      </article>
+
+      <div id="finale-outro" class="finale-outro" hidden>
+        <p id="finale-end" class="finale-end"></p>
+        <button id="replay-btn" class="replay-btn" type="button"></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FIXED MUSIC TOGGLE -->
+  <button
+    id="music-toggle"
+    class="music-toggle"
+    type="button"
+    aria-label="Mute music"
+    aria-pressed="false"
+  >
+    <svg class="music-toggle__icon" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="2" y="3" width="32" height="20" rx="4" fill="#fffdf8" stroke="currentColor" stroke-width="2"/>
+      <rect x="7" y="7" width="22" height="8" rx="2" fill="#f6c4d3" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="12" cy="11" r="2" fill="currentColor"/>
+      <circle cx="24" cy="11" r="2" fill="currentColor"/>
+      <path d="M9 23L12 18H24L27 23" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+    <span class="music-toggle__slash" aria-hidden="true"></span>
+  </button>
+
+  <!-- LIGHTBOX -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged photo view"
+    hidden
+  >
+    <div id="lightbox-backdrop" class="lightbox__backdrop"></div>
+    <figure class="lightbox__card">
+      <button
+        id="lightbox-close"
+        class="lightbox__close"
+        type="button"
+        aria-label="Close photo"
+      >&times;</button>
+      <div class="lightbox__frame">
+        <img id="lightbox-img" class="lightbox__img" src="" alt="" />
+      </div>
+      <figcaption id="lightbox-caption" class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
