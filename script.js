@@ -17,7 +17,7 @@
   if (config.music && config.music.src) {
     audio.src = config.music.src;
     audio.loop = true;
-    audio.preload = "none";
+    audio.preload = "auto";
   }
 
   const musicToggleBtn = document.getElementById("music-toggle");
@@ -80,15 +80,60 @@
   envelopeBtn.setAttribute("aria-label", config.intro.envelopeAriaLabel || config.intro.promptText);
 
   let introOpened = false;
+  const prefersReducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Smooth 3D pointer tilt on desktop hover
+  if (!prefersReducedMotionQuery.matches) {
+    introScene.addEventListener("pointermove", (e) => {
+      if (introOpened || e.pointerType === "touch") return;
+      const rect = envelopeBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width * 0.75)));
+      const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height * 0.75)));
+      envelopeBtn.classList.add("is-tilting");
+      envelopeBtn.style.setProperty("--tilt-y", `${(dx * 13).toFixed(2)}deg`);
+      envelopeBtn.style.setProperty("--tilt-x", `${(-dy * 10).toFixed(2)}deg`);
+    });
+
+    introScene.addEventListener("pointerleave", () => {
+      if (introOpened) return;
+      envelopeBtn.classList.remove("is-tilting");
+      envelopeBtn.style.removeProperty("--tilt-x");
+      envelopeBtn.style.removeProperty("--tilt-y");
+    });
+  }
+
+  function spawnBouquetPetalBurst() {
+    const burst = document.getElementById("bouquet-burst");
+    if (!burst || prefersReducedMotionQuery.matches) return;
+    const colors = ["#f7c5d3", "#f3a6bc", "#fffdf8", "#fbe4ea", "#e57a9b"];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("span");
+      p.className = "burst-petal";
+      const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.35 - 0.17);
+      const dist = 65 + Math.random() * 85;
+      p.style.setProperty("--bx", `${Math.cos(angle) * dist}px`);
+      p.style.setProperty("--by", `${Math.sin(angle) * dist - 30}px`);
+      p.style.setProperty("--br", `${Math.round(Math.random() * 320 - 160)}deg`);
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = `${(Math.random() * 0.12).toFixed(2)}s`;
+      burst.appendChild(p);
+    }
+  }
 
   envelopeBtn.addEventListener("click", () => {
     if (introOpened) return;
     introOpened = true;
 
     startMusicSafely();
+    envelopeBtn.classList.remove("is-tilting");
+    envelopeBtn.style.removeProperty("--tilt-x");
+    envelopeBtn.style.removeProperty("--tilt-y");
     envelopeBtn.classList.add("is-open");
+    spawnBouquetPetalBurst();
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = prefersReducedMotionQuery.matches;
     const transitionDelay = prefersReducedMotion ? 350 : 1050;
 
     window.setTimeout(() => {

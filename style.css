@@ -2,8 +2,8 @@
    BASE & DESIGN TOKENS
    ========================================================================== */
 :root {
-  --gingham-blue: rgba(168, 198, 223, 0.42);
-  --gingham-base: #fbfcfd;
+  --gingham-rose: rgba(232, 168, 186, 0.3);
+  --gingham-base: #fdf9f5;
   --paper-warm: #faf5eb;
   --paper-card: #fffdf8;
   --paper-edge: #e7dcc8;
@@ -12,8 +12,9 @@
   --envelope-pocket: #f8f0e2;
   --ink: #3c342e;
   --ink-soft: #6f655c;
-  --pink-accent: #e57a9b;
-  --pink-soft: #f6c4d3;
+  --pink-accent: #d86588;
+  --pink-soft: #f7cad7;
+  --sage-accent: #739476;
   --shadow-soft: 0 10px 26px rgba(60, 52, 46, 0.14);
   --shadow-card: 0 6px 16px rgba(60, 52, 46, 0.12);
 
@@ -43,21 +44,25 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Soft blue and white gingham made purely with CSS repeating gradients */
+/* Romantic anniversary gift-wrap & keepsake table background */
 body {
-  background-color: var(--gingham-base);
+  background-color: #f9e8ec;
   background-image:
-    repeating-linear-gradient(
-      90deg,
-      var(--gingham-blue) 0 24px,
-      transparent 24px 48px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      var(--gingham-blue) 0 24px,
-      transparent 24px 48px
-    );
-  background-size: 48px 48px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d86588' stroke-opacity='0.14' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 22c-3.5-5.5-11.5-4.5-11.5 2 0 5.5 7 9.5 11.5 13.5 4.5-4 11.5-8 11.5-13.5 0-6.5-8-7.5-11.5-2z'/%3E%3Ccircle cx='24' cy='24' r='4.5'/%3E%3Cpath d='M24 16v3M24 29v3M16 24h3M29 24h3'/%3E%3Cpath d='M96 86c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9z' fill='%23d4a359' fill-opacity='0.16' stroke='%23d4a359' stroke-opacity='0.22'/%3E%3Cpath d='M22 86c5-4 11-3 14 2-5 4-11 3-14-2z' stroke='%23739476' stroke-opacity='0.18'/%3E%3Cpath d='M36 88c4-5 10-5 14-1-4 5-10 5-14 1z' stroke='%23739476' stroke-opacity='0.18'/%3E%3Ccircle cx='96' cy='26' r='2' fill='%23d86588' fill-opacity='0.18' stroke='none'/%3E%3Ccircle cx='60' cy='72' r='1.8' fill='%23d4a359' fill-opacity='0.24' stroke='none'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 18%, rgba(255, 251, 245, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 85% 22%, rgba(247, 202, 215, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 80% 82%, rgba(245, 219, 179, 0.42) 0%, transparent 50%),
+    radial-gradient(circle at 18% 85%, rgba(232, 168, 186, 0.35) 0%, transparent 46%),
+    linear-gradient(135deg, #fdf6f2 0%, #f9e4ea 48%, #f4d6df 100%);
+  background-size: 120px 120px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+@media (max-width: 767px) {
+  body {
+    /* Avoid iOS Safari fixed-gradient zoom bug while keeping full pattern */
+    background-attachment: scroll;
+  }
 }
 
 /* ==========================================================================
@@ -82,14 +87,22 @@ body {
 }
 
 /* ==========================================================================
-   SCENE 1: INTRO ENVELOPE
+   SCENE 1: INTRO BOUQUET & TUCKED LOVE NOTE
    ========================================================================== */
 .scene--intro {
+  position: relative;
   min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px 16px;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(255, 250, 245, 0.85) 0%,
+    rgba(253, 244, 246, 0.45) 48%,
+    transparent 78%
+  );
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
@@ -99,205 +112,298 @@ body {
   pointer-events: none;
 }
 
+/* Drifting flower petals in the intro */
+.intro-petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 32px), 108vh, 0) rotate(var(--petal-spin, 260deg));
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  top: -8%;
+  width: 15px;
+  height: 11px;
+  border-radius: 75% 25% 70% 30% / 65% 35% 65% 35%;
+  background: #f5b8ca;
+  box-shadow: inset -2px -2px 4px rgba(216, 101, 136, 0.22);
+  opacity: 0;
+  animation: petalFall var(--petal-dur, 11s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.petal--1 { left: 8%;  --petal-dur: 11s; --petal-delay: 0s;   --petal-drift: 38px;  background: #f7c5d3; }
+.petal--2 { left: 20%; --petal-dur: 13s; --petal-delay: -4s;  --petal-drift: -28px; background: #fffdf8; width: 13px; height: 10px; }
+.petal--3 { left: 35%; --petal-dur: 10s; --petal-delay: -7s;  --petal-drift: 42px;  background: #f3a6bc; }
+.petal--4 { left: 52%; --petal-dur: 14s; --petal-delay: -2s;  --petal-drift: -36px; background: #fbe4ea; width: 16px; height: 12px; }
+.petal--5 { left: 66%; --petal-dur: 12s; --petal-delay: -6s;  --petal-drift: 26px;  background: #f7c5d3; }
+.petal--6 { left: 78%; --petal-dur: 10.5s; --petal-delay: -9s; --petal-drift: -40px; background: #fffdf8; }
+.petal--7 { left: 89%; --petal-dur: 13.5s; --petal-delay: -3s; --petal-drift: -24px; background: #f3a6bc; width: 13px; height: 9px; }
+.petal--8 { left: 14%; --petal-dur: 12.5s; --petal-delay: -8s; --petal-drift: 30px;  background: #fbe4ea; }
+
 .intro-stage {
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 100%;
   max-width: 520px;
-  padding: 32px 12px 20px;
+  padding: 28px 12px 18px;
+  perspective: 1100px;
 }
 
-/* Decorations beside the envelope */
+/* Decorations beside the bouquet */
 .intro-deco {
   position: absolute;
   pointer-events: none;
   filter: drop-shadow(0 4px 8px rgba(60, 52, 46, 0.12));
-  z-index: 3;
+  z-index: 4;
 }
 
 .intro-deco--camera {
-  width: 78px;
-  top: -6px;
+  width: 72px;
+  top: 4px;
   left: 6px;
   --sticker-rot: -10deg;
 }
 
-.intro-deco--bouquet {
-  width: 74px;
-  bottom: 42px;
-  right: 4px;
-  --sticker-rot: 10deg;
-}
-
 .intro-deco--star-left {
-  width: 26px;
-  bottom: 72px;
-  left: 18px;
+  width: 24px;
+  bottom: 92px;
+  left: 16px;
   --sticker-rot: -12deg;
 }
 
 .intro-deco--star-right {
-  width: 22px;
-  top: 12px;
-  right: 22px;
+  width: 24px;
+  top: 18px;
+  right: 18px;
   --sticker-rot: 14deg;
 }
 
-/* Envelope container */
-.envelope {
+/* 3D Bouquet button container */
+@keyframes bouquetFloat3D {
+  0%,
+  100% {
+    transform: rotateX(4deg) rotateY(-5deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-3deg) rotateY(5deg) translateY(-8px);
+  }
+}
+
+.bouquet {
   position: relative;
-  width: min(84vw, 330px);
-  height: min(56vw, 220px);
+  width: min(88vw, 350px);
+  height: min(94vw, 375px);
   border: none;
   padding: 0;
   background: transparent;
   cursor: pointer;
-  perspective: 900px;
   outline: none;
   z-index: 2;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 2deg)) rotateY(var(--tilt-y, 0deg));
+  animation: bouquetFloat3D 6.5s ease-in-out infinite;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
 }
 
-.envelope:focus-visible {
+.bouquet.is-tilting {
+  animation: none;
+}
+
+.bouquet:hover:not(.is-open) {
+  filter: drop-shadow(0 18px 28px rgba(216, 101, 136, 0.18));
+}
+
+.bouquet:focus-visible {
   outline: 3px dashed var(--pink-accent);
   outline-offset: 8px;
-  border-radius: 12px;
+  border-radius: 20px;
 }
 
-.envelope__back {
+.bouquet__shadow {
   position: absolute;
-  inset: 0;
-  background: var(--envelope-base);
-  border: 2px solid var(--paper-edge);
-  border-radius: 10px;
-  box-shadow: var(--shadow-soft);
-}
-
-/* Peeking card inside envelope */
-.envelope__card {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 12%;
-  height: 92%;
-  background: var(--paper-card);
-  border: 1.5px solid var(--paper-edge);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(60, 52, 46, 0.1);
-  transform: translateY(-18%);
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 2;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 18px 16px;
-}
-
-.envelope__card-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 8px;
-  width: 100%;
-  border: 1px dashed rgba(229, 122, 155, 0.45);
-  border-radius: 6px;
-  padding: 14px 10px;
-}
-
-.envelope__card-title {
-  font-family: var(--font-title);
-  font-size: clamp(1.05rem, 4.2vw, 1.4rem);
-  color: var(--pink-accent);
-  line-height: 1.4;
-}
-
-.envelope__card-subtitle {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(0.9rem, 3.2vw, 1.05rem);
-  color: var(--ink-soft);
-}
-
-/* Front pocket (covers bottom & sides over the peeking card) */
-.envelope__pocket {
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-  background: linear-gradient(
-    to top right,
-    var(--envelope-pocket) 0%,
-    var(--envelope-pocket) 49.5%,
-    transparent 50%
-  ),
-  linear-gradient(
-    to top left,
-    var(--envelope-base) 0%,
-    var(--envelope-base) 49.5%,
-    transparent 50%
-  );
-  background-position: bottom left, bottom right;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border-bottom: 2px solid var(--paper-edge);
-  border-left: 2px solid var(--paper-edge);
-  border-right: 2px solid var(--paper-edge);
-  z-index: 3;
+  left: 20%;
+  right: 20%;
+  bottom: -14px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(60, 52, 46, 0.22) 0%, transparent 72%);
+  transform: translateZ(-40px);
   pointer-events: none;
+  transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
-/* Top flap */
-.envelope__flap {
+.bouquet__burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  z-index: 6;
+}
+
+@keyframes burstPetal {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 40px) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx, 60px), var(--by, -90px), 90px) scale(1.15) rotate(var(--br, 240deg));
+  }
+}
+
+.burst-petal {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 14px;
+  height: 10px;
+  border-radius: 75% 25% 70% 30% / 65% 35% 65% 35%;
+  animation: burstPetal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bouquet__blooms {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 58%;
-  background: var(--envelope-flap);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transform: rotateX(0deg);
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 4;
-  border-top: 2px solid var(--paper-edge);
-  filter: drop-shadow(0 3px 4px rgba(60, 52, 46, 0.08));
-}
-
-.envelope__seal {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  width: 38px;
-  height: 30px;
-  transform: translate(-50%, -50%);
-  z-index: 5;
-  transition: opacity 0.35s ease, transform 0.45s ease;
-  pointer-events: none;
-}
-
-/* Opened state: flap rotates open, seal fades, card slides up */
-.envelope.is-open .envelope__flap {
-  transform: rotateX(175deg);
+  height: 75%;
   z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 18px rgba(60, 52, 46, 0.14));
+  transform: translateZ(12px);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.envelope.is-open .envelope__seal {
-  opacity: 0;
-  transform: translate(-50%, -80%) scale(0.8);
+.bouquet__blooms svg,
+.bouquet__wrap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.envelope.is-open .envelope__card {
-  transform: translateY(-68%);
+/* Tucked love note card inside the bouquet */
+.bouquet__card {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 30%;
+  height: 44%;
+  background: var(--paper-card);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(60, 52, 46, 0.16);
+  transform: translate3d(0, 4%, 26px);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.bouquet__card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(216, 101, 136, 0.48);
+  border-radius: 7px;
+  padding: 10px 8px;
+}
+
+.bouquet__card-tag {
+  font-size: 0.95rem;
+  color: var(--pink-accent);
+  line-height: 1;
+}
+
+.bouquet__card-title {
+  font-family: var(--font-title);
+  font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+  color: var(--pink-accent);
+  line-height: 1.4;
+}
+
+.bouquet__card-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.84rem, 3vw, 0.98rem);
+  color: var(--ink-soft);
+}
+
+/* Front kraft-paper wrap & satin bow */
+.bouquet__wrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
   z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 22px rgba(60, 52, 46, 0.18));
+  transform: translateZ(42px);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Pulsing "tap to open" prompt */
+/* Opened state: 3D bloom, wrap dips forward, love note glides up & out */
+.bouquet.is-open {
+  animation: none;
+  transform: rotateX(0deg) rotateY(0deg) scale(1.02);
+}
+
+.bouquet.is-open .bouquet__blooms {
+  transform: translateZ(24px) scale(1.08) translateY(-8px);
+}
+
+.bouquet.is-open .bouquet__wrap {
+  transform: translateZ(46px) translateY(8px) rotateX(-12deg) scale(0.98);
+}
+
+.bouquet.is-open .bouquet__card {
+  transform: translate3d(0, -68%, 72px) scale(1.06);
+  z-index: 5;
+  box-shadow: 0 20px 36px rgba(60, 52, 46, 0.22);
+}
+
+.bouquet.is-open .bouquet__shadow {
+  transform: translateZ(-40px) scale(1.1);
+  opacity: 0.65;
+}
+
+/* Pulsing "tap the bouquet to open" prompt */
 @keyframes pulsePrompt {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.6;
     transform: scale(1);
   }
   50% {
@@ -307,16 +413,17 @@ body {
 }
 
 .intro-prompt {
-  margin: 26px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   letter-spacing: 0.03em;
   color: var(--ink);
-  background: rgba(255, 253, 248, 0.8);
-  padding: 5px 16px;
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(231, 220, 200, 0.8);
+  padding: 6px 18px;
   border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(60, 52, 46, 0.08);
+  box-shadow: 0 3px 10px rgba(60, 52, 46, 0.08);
   animation: pulsePrompt 2s ease-in-out infinite;
 }
 
@@ -324,29 +431,30 @@ body {
 @media (min-width: 768px) {
   .intro-stage {
     max-width: 660px;
-    padding: 48px 24px 28px;
+    padding: 36px 24px 24px;
+  }
+
+  .bouquet {
+    width: 390px;
+    height: 415px;
   }
 
   .intro-deco--camera {
-    width: 104px;
-    top: 8px;
-    left: 16px;
-  }
-
-  .intro-deco--bouquet {
-    width: 98px;
-    bottom: 40px;
-    right: 12px;
+    width: 96px;
+    top: 12px;
+    left: 20px;
   }
 
   .intro-deco--star-left {
-    width: 32px;
-    left: 44px;
+    width: 30px;
+    left: 48px;
+    bottom: 108px;
   }
 
   .intro-deco--star-right {
     width: 28px;
     right: 48px;
+    top: 26px;
   }
 }
 
@@ -405,6 +513,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
 }
 
 .polaroid__caption {
@@ -1542,14 +1651,17 @@ body.is-lightbox-open {
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .sticker-float,
+  .bouquet,
+  .petal,
   .intro-prompt,
   .lightbox__card {
     animation: none;
   }
 
-  .envelope__flap,
-  .envelope__card,
-  .envelope__seal,
+  .bouquet__blooms,
+  .bouquet__card,
+  .bouquet__wrap,
+  .petal,
   .mini-envelope__flap,
   .mini-envelope__card,
   .open-when-note,

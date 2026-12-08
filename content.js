@@ -7,7 +7,7 @@
  * ============================================================================
  */
 
-const USE_REAL_PHOTOS = false;
+const USE_REAL_PHOTOS = true;
 
 function placeholderPhoto(label, bgColor = "#eae4dc") {
   const svg = `
@@ -44,8 +44,8 @@ window.SCRAPBOOK_CONFIG = {
   intro: {
     cardTitle: "Happy 3rd Anniversary",
     cardSubtitle: "For Aaila, from Shammas",
-    promptText: "tap to open",
-    envelopeAriaLabel: "Open anniversary envelope"
+    promptText: "tap the bouquet to open",
+    envelopeAriaLabel: "Open anniversary bouquet and letter"
   },
 
   // SCENE 2: RING-BINDER BOOK (7 photos: 1.jpeg–7.jpeg)
